@@ -105,8 +105,8 @@
       document.querySelector("#unity-loading-bar").style.display = "block";
 
 
-      // Split-wasm shim: Radiated.wasm (35.2 MB) exceeds the host
-      // per-file limit, so it is stored as two parts and rejoined here.
+      // Split-wasm shim: Radiated.wasm exceeds the host per-file limit,
+      // so it is stored as two parts and rejoined here.
       (function () {
         var realFetch = window.fetch.bind(window);
         var partUrls = ["Build/Radiated.wasm.part1", "Build/Radiated.wasm.part2"];

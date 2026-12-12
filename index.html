@@ -57,7 +57,7 @@
         arguments: [],
         dataUrl: buildUrl + "/Radiated.data",
         frameworkUrl: buildUrl + "/Radiated.framework.js",
-        codeUrl: "https://github.com/hloudenback99-source/radiated-playtest/releases/download/build16/Radiated.wasm",
+        codeUrl: buildUrl + "/Radiated.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Radiated",
@@ -103,6 +103,39 @@
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
+
+
+      // Split-wasm shim: Radiated.wasm (35.2 MB) exceeds the host
+      // per-file limit, so it is stored as two parts and rejoined here.
+      (function () {
+        var realFetch = window.fetch.bind(window);
+        var partUrls = ["Build/Radiated.wasm.part1", "Build/Radiated.wasm.part2"];
+        var joinedPromise = null;
+        function joinedResponse() {
+          if (!joinedPromise) {
+            joinedPromise = Promise.all(partUrls.map(function (p) {
+              return realFetch(p).then(function (r) {
+                if (!r.ok) throw new Error("wasm part failed to load: " + p);
+                return r.arrayBuffer();
+              });
+            })).then(function (bufs) {
+              var blob = new Blob(bufs, { type: "application/wasm" });
+              return new Response(blob, { status: 200, headers: {
+                "Content-Type": "application/wasm",
+                "Content-Length": String(blob.size)
+              }});
+            });
+          }
+          return joinedPromise.then(function (resp) { return resp.clone(); });
+        }
+        window.fetch = function (input, init) {
+          var url = typeof input === "string" ? input : ((input && input.url) || "");
+          if (url.indexOf("Radiated.wasm") !== -1 && url.indexOf(".part") === -1) {
+            return joinedResponse();
+          }
+          return realFetch(input, init);
+        };
+      })();
 
       var script = document.createElement("script");
       script.src = loaderUrl;

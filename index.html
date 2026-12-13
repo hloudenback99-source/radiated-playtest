@@ -38,11 +38,7 @@
         <div id="rad-load-note">LOADING THE WASTELAND</div>
       </div>
       <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Radiated</div>
-      </div>
+      
     </div>
     <script>
       var canvas = document.querySelector("#unity-canvas");
@@ -165,7 +161,7 @@
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
               }).then((unityInstance) => {
                 document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
+                var _fsb = document.querySelector("#unity-fullscreen-button"); if (_fsb) _fsb.onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
 

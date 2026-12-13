@@ -3,18 +3,39 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Radiated</title>
+    <title>Radiated</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+    <style>
+      /* Radiated loading treatment (GUI plan G-11, RES-0001): a composed
+         first frame in the game's own palette. Loader logic, the
+         split-wasm shim, and the template footer are untouched; the
+         footer branding question stays Hayden's open ruling. */
+      body { background: #14100c; }
+      #unity-container { background: radial-gradient(120% 90% at 50% 30%, #2a2016 0%, #1a140d 55%, #0d0a07 100%); }
+      #unity-loading-bar { transform: translate(-50%, -50%); }
+      #rad-title { font-family: "Segoe UI", Arial, sans-serif; font-size: 54px; font-weight: 700;
+        letter-spacing: 10px; color: #ffb347; text-align: center; margin-bottom: 2px;
+        text-shadow: 0 2px 18px rgba(255, 179, 71, 0.25); }
+      #rad-sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; letter-spacing: 3px;
+        color: #9a8d76; text-align: center; margin-bottom: 26px; }
+      #rad-load-note { font-family: "Segoe UI", Arial, sans-serif; font-size: 11px; letter-spacing: 4px;
+        color: #6f6350; text-align: center; margin-top: 14px; }
+      #unity-progress-bar-empty { background: #241b11; border: 1px solid #4a3a22; border-radius: 3px; }
+      #unity-progress-bar-full { background: #ffb347; border-radius: 3px; }
+    </style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
+        <div id="rad-title">RADIATED</div>
+        <div id="rad-sub">a wasteland worth healing</div>
         <div id="unity-logo"></div>
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
+        <div id="rad-load-note">LOADING THE WASTELAND</div>
       </div>
       <div id="unity-warning"> </div>
       <div id="unity-footer">

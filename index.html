@@ -73,7 +73,7 @@
         frameworkUrl: buildUrl + "/Radiated.framework.js",
         codeUrl: buildUrl + "/Radiated.wasm",
         streamingAssetsUrl: "StreamingAssets",
-        companyName: "DefaultCompany",
+        companyName: "HaydenWorks",
         productName: "Radiated",
         productVersion: "1.0",
         showBanner: unityShowBanner,
@@ -118,7 +118,7 @@
 
       document.querySelector("#unity-loading-bar").style.display = "block";
 
-      // Split-wasm shim: Radiated.wasm exceeds the host per-file limit,
+            // Split-wasm shim: Radiated.wasm exceeds the host per-file limit,
       // so it is stored as two parts and rejoined here.
       (function () {
         var realFetch = window.fetch.bind(window);

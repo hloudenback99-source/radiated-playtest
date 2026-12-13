@@ -6,14 +6,12 @@
     <title>Radiated</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-    <style>
+      <style>
       /* Radiated loading treatment (GUI plan G-11, RES-0001): a composed
-         first frame in the game's own palette. Loader logic, the
-         split-wasm shim, and the template footer are untouched; the
-         footer branding question stays Hayden's open ruling. */
+         first frame in the game's own palette. The Unity template
+         footer is replaced by this treatment (Hayden, 2026-12-12). */
       body { background: #14100c; }
       #unity-container { background: radial-gradient(120% 90% at 50% 30%, #2a2016 0%, #1a140d 55%, #0d0a07 100%); }
-      #unity-loading-bar { transform: translate(-50%, -50%); }
       #rad-title { font-family: "Segoe UI", Arial, sans-serif; font-size: 54px; font-weight: 700;
         letter-spacing: 10px; color: #ffb347; text-align: center; margin-bottom: 2px;
         text-shadow: 0 2px 18px rgba(255, 179, 71, 0.25); }
@@ -35,7 +33,6 @@
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
-        <div id="rad-load-note">LOADING THE WASTELAND</div>
       </div>
       <div id="unity-warning"> </div>
       
@@ -120,7 +117,6 @@
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
-
 
       // Split-wasm shim: Radiated.wasm exceeds the host per-file limit,
       // so it is stored as two parts and rejoined here.

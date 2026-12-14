@@ -112,12 +112,18 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        // Build #26: fill the browser window instead of the
+        // template's fixed 960x600, which letterboxed the game in
+        // every widescreen playtest. Unity matches the render target
+        // to the canvas size, so the game renders full-window.
+        document.body.style.margin = "0";
+        canvas.style.width = "100vw";
+        canvas.style.height = "100vh";
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
 
+     
             // Split-wasm shim: Radiated.wasm exceeds the host per-file limit,
       // so it is stored as two parts and rejoined here.
       (function () {
@@ -150,7 +156,7 @@
         };
       })();
 
-      var script = document.createElement("script");
+ var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
